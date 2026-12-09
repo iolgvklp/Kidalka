@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Kidalka: Ключевые персонажи, персонажи, артефакты, главные герои, знаки и сюжет</title>
+  <meta name="description" content="Вселенная Кидалки: ключевые персонажи, персонажи, артефакты, главные герои, знаки и сюжет.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="space-canvas"></canvas>
+
+  <div class="ui-container">
+
+    <header class="top-header">
+      <h1 class="logo-title">Kidalka</h1>
+    </header>
+
+    <main class="content-area" id="content-area">
+      <div class="info-card hidden" id="info-card">
+        <button class="close-btn" id="close-btn" type="button" title="Закрыть">✕</button>
+        <h2 id="card-title">Заголовок</h2>
+        <p id="card-text">Описание...</p>
+      </div>
+
+      <section class="character-cubes-panel hidden" id="character-cubes-panel" aria-label="Ключевые персонажи Кидалки">
+        <div class="panel-header">
+          <h2>Ключевые персонажи</h2>
+          <div class="panel-actions">
+            <button class="panel-back-btn back-to-sections-btn" type="button">← Назад</button>
+            <button class="close-btn static-close close-panel-btn" type="button" title="Закрыть">✕</button>
+          </div>
+        </div>
+
+        <div class="cubes-grid" id="cubes-grid">
+          <button class="char-cube" type="button" data-character="thrower">
+            <span class="cube-name">Кидатель</span>
+          </button>
+
+          <button class="char-cube" type="button" data-character="galaxy">
+            <span class="cube-name">Галактик</span>
+          </button>
+
+          <button class="char-cube" type="button" data-character="galaxy-s">
+            <span class="cube-name">Галактик S</span>
+          </button>
+
+          <button class="char-cube" type="button" data-character="auf">
+            <span class="cube-name">АУФ</span>
+          </button>
+
+          <button class="char-cube" type="button" data-character="mr-universe">
+            <span class="cube-name">Мистер Вселенная</span>
+          </button>
+
+          <button class="char-cube" type="button" data-character="main-villain">
+            <span class="cube-name">Главный злодей</span>
+          </button>
+
+          <button class="char-cube" type="button" data-character="clockmaker">
+            <span class="cube-name">Часовщик</span>
+          </button>
+
+          <button class="char-cube" type="button" data-character="sleep-devourer">
+            <span class="cube-name">Сонный пожиратель</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="character-cubes-panel hidden" id="other-characters-panel" aria-label="Персонажи Кидалки">
+        <div class="panel-header">
+          <h2>Персонажи</h2>
+          <div class="panel-actions">
+            <button class="panel-back-btn back-to-sections-btn" type="button">← Назад</button>
+            <button class="close-btn static-close close-panel-btn" type="button" title="Закрыть">✕</button>
+          </div>
+        </div>
+
+        <div class="cubes-grid" id="other-cubes-grid">
+          <button class="char-cube" type="button" data-character="knight">
+            <span class="cube-name">Рыцарь</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="character-cubes-panel hidden" id="artifacts-cubes-panel" aria-label="Артефакты Кидалки">
+        <div class="panel-header">
+          <h2>Артефакты</h2>
+          <div class="panel-actions">
+            <button class="panel-back-btn back-to-sections-btn" type="button">← Назад</button>
+            <button class="close-btn static-close close-panel-btn" type="button" title="Закрыть">✕</button>
+          </div>
+        </div>
+
+        <div class="cubes-grid" id="artifacts-grid">
+          <button class="char-cube" type="button" data-character="creation-artifact">
+            <span class="cube-name">Артефакт сотворения</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="character-cubes-panel hidden" id="heroes-cubes-panel" aria-label="Главные герои Кидалки">
+        <div class="panel-header">
+          <h2>Главные герои</h2>
+          <div class="panel-actions">
+            <button class="panel-back-btn back-to-sections-btn" type="button">← Назад</button>
+            <button class="close-btn static-close close-panel-btn" type="button" title="Закрыть">✕</button>
+          </div>
+        </div>
+
+        <div class="cubes-grid" id="heroes-grid">
+          <button class="char-cube" type="button" data-character="doctor-mei">
+            <span class="cube-name">Доктор Мей</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="fandom-grid" aria-label="Разделы вселенной">
+      <button class="fandom-tile" type="button" data-section="characters">
+        <span class="tile-title">Ключевые персонажи</span>
+      </button>
+
+      <button class="fandom-tile" type="button" data-section="other-characters">
+        <span class="tile-title">Персонажи</span>
+      </button>
+
+      <button class="fandom-tile" type="button" data-section="artifacts">
+        <span class="tile-title">Артефакты</span>
+      </button>
+
+      <button class="fandom-tile" type="button" data-section="heroes">
+        <span class="tile-title">Главные герои</span>
+      </button>
+
+      <button class="fandom-tile" type="button" data-section="signs">
+        <span class="tile-title">Знаки</span>
+      </button>
+
+      <button class="fandom-tile" type="button" data-section="story">
+        <span class="tile-title">Сюжет</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <div class="character-modal hidden" id="character-modal" role="dialog" aria-modal="true" aria-labelledby="modal-char-title">
+    <div class="character-modal-inner">
+      <div class="modal-topbar">
+        <button class="panel-back-btn" id="modal-back-btn" type="button">← Назад к списку</button>
+        <button class="modal-close-btn" id="modal-close-btn" type="button" title="Закрыть окно">✕</button>
+      </div>
+
+      <div class="character-modal-grid">
+        <div class="character-photo-column">
+          <div class="photo-frame" id="photo-frame">
+            <img id="char-photo-img" class="hidden" alt="">
+            <div class="photo-placeholder" id="photo-placeholder"></div>
+          </div>
+        </div>
+
+        <div class="character-info-column">
+          <h2 id="modal-char-title">Название</h2>
+          <div class="modal-char-body" id="modal-char-text"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="kidalka.js"></script>
+  <script src="gravity.js"></script>
+</body>
+</html>
