@@ -1,5 +1,6 @@
 (() => {
   const ONE_MINUTE_MS = 60 * 1000;
+  const TEN_SECONDS_MS = 10 * 1000;
   const BASE_CHANCE = 0.005;
   const SHOW_TEST_BUTTON = true;
   const RIDDLE_TIME_SECONDS = 25;
@@ -2032,11 +2033,6 @@
   });
 
   setInterval(() => {
-    const chance = getCurrentChance();
-    minutesElapsed += 1;
-
-    if (Math.random() < chance) {
-      spawnComet();
-    }
-  }, ONE_MINUTE_MS);
+    spawnComet();
+  }, TEN_SECONDS_MS);
 })();
