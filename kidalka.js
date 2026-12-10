@@ -223,11 +223,11 @@
   const sectionsData = {
     signs: {
       title: 'Знаки',
-      text: 'Здесь будут знаки и символы вселенной Кидалки, их значение, происхождение и роль в мире.'
+      text: 'В будущих обновлениях'
     },
     story: {
       title: 'Сюжет',
-      text: 'Здесь будет сюжет Кидалки, основные события, арки, повороты и развитие истории.'
+      text: 'В будущих обновлениях'
     }
   };
 
@@ -236,47 +236,49 @@
       title: 'Кидатель',
       image: '',
       paragraphs: [
-        'Описание персонажа появится здесь, как только ты напишешь текст.'
+        'Кидатель — настоящее имя Бенджамин. Родился около тысячи лет назад вместе с Уильямом, но был поражён маской, созданной Кузнецом. Но даже так они не потеряли свои братские связи. Способности: световая скорость, способности треугольника, кружка и квадратика.'
       ]
     },
     galaxy: {
       title: 'Галактик',
       image: '',
       paragraphs: [
-        'Описание персонажа появится здесь, как только ты напишешь текст.'
+        'Галактик — настоящее имя Уильям. Родился в основной вселенной около тысячи лет назад, но космическая смесь «ГАЛАКТИК» появилась около 340 млн лет назад. Никто не знает, почему Галактик выбрал Уильяма, но для него это тело подошло идеально, и теперь они сосуществуют в мире и лёгкости :))))'
       ]
     },
     'galaxy-s': {
       title: 'Галактик S',
       image: '',
       paragraphs: [
-        'Описание персонажа появится здесь, как только ты напишешь текст.'
+        'Галактик S — усиленная версия Галактика из параллельной вселенной, ради призыва которого погибла вся семья Галактика, кроме Кидателя и ....., в кровавом ритуале. По факту Галактик S — это тот же Уильям, только из альтернативной реальности, где он развил силу до предела.'
       ]
     },
     auf: {
       title: 'АУФ',
       image: '',
       paragraphs: [
-        'Описание персонажа появится здесь, как только ты напишешь текст.'
+        'АУФ — боевой волк, который может своими когтями разорвать существо вплоть до секстиллиона раз больше его самого. Погиб в бою с Мистером Вселенной.'
       ]
     },
     'mr-universe': {
       title: 'Мистер Вселенная',
       image: '',
       paragraphs: [
-        'Описание персонажа появится здесь, как только ты напишешь текст.'
+        'Мистер Вселенная — это прадед Галактика, который отрёкся от семьи ради вечных поисков Артефакта сотворения, но в итоге начал подчиняться Главному злодею. В детстве он просто так захотел сражаться без мухлежа, но проиграл и окончательно умер в 4 главе 5 части, забрав с собой АУФа и Пепла.'
       ]
     },
     'main-villain': {
       title: 'Главный злодей',
       image: '',
+      questionPhoto: true,
+      rollingError404: true,
       paragraphs: [
-        'Описание персонажа появится здесь, как только ты напишешь текст.'
+        '??????????'
       ]
     },
     clockmaker: {
       title: 'Часовщик',
-      image: 'clock.jpg',
+      image: 'clocks.jpg',
       paragraphs: [
         'Часовщик (настоящее имя ДеИвОр) родился человеком в 725 году н.э. на планете zxop-60218. С детства увлекался часами: уже в 2 года умел собирать и разбирать механические часы, а в 3 научился понимать время по песочным.',
         'Когда ему было 7 лет, его галактика начала воевать с соседней галактикой, и ДеИвОру, сокращённо ДИО, пришлось эвакуироваться вместе с семьёй в другую галактику. Новая галактика ему очень не нравилась, и он хотел вернуться, хотя уже не мог.',
@@ -289,7 +291,7 @@
       title: 'Сонный пожиратель',
       image: '',
       paragraphs: [
-        'Описание персонажа появится здесь, как только ты напишешь текст.'
+        'Сонный пожиратель — существо с 4 лицами, которое питается страхами во сне. Может погружать в сон в радиусе тысячи световых лет, а также погружать в сон, в котором 1 реальная секунда будет длиться бесконечно лет. При этом он не злодей: если захочет, то может погрузить человека в мир мечты во сне.'
       ]
     },
     knight: {
@@ -343,6 +345,129 @@
   const photoPlaceholder = document.getElementById('photo-placeholder');
 
   let lastOpenedPanel = cubesPanel;
+  let tapeStyleTag = null;
+  let tapeLayer = null;
+
+  function ensureTapeStyles() {
+    if (tapeStyleTag) return;
+    tapeStyleTag = document.createElement('style');
+    tapeStyleTag.id = 'villain-tape-styles';
+    tapeStyleTag.textContent = `
+      @keyframes villainTapeScrollLeft {
+        0% { transform: translate3d(0, 0, 0); }
+        100% { transform: translate3d(-50%, 0, 0); }
+      }
+      @keyframes villainTapeScrollRight {
+        0% { transform: translate3d(-50%, 0, 0); }
+        100% { transform: translate3d(0, 0, 0); }
+      }
+      .villain-hazard-tape {
+        position: fixed;
+        left: -20vw;
+        width: 140vw;
+        height: 44px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        background: repeating-linear-gradient(
+          -45deg,
+          rgba(28, 4, 4, 0.94) 0px,
+          rgba(28, 4, 4, 0.94) 18px,
+          rgba(120, 12, 12, 0.88) 18px,
+          rgba(120, 12, 12, 0.88) 36px
+        );
+        border-top: 2px solid rgba(255, 85, 85, 0.75);
+        border-bottom: 2px solid rgba(255, 85, 85, 0.75);
+        box-shadow: 0 0 22px rgba(255, 30, 30, 0.35);
+        pointer-events: none;
+        user-select: none;
+      }
+      .villain-hazard-track {
+        display: flex;
+        align-items: center;
+        width: max-content;
+        white-space: nowrap;
+        will-change: transform;
+      }
+      .villain-hazard-track.scroll-left {
+        animation: villainTapeScrollLeft 14s linear infinite;
+      }
+      .villain-hazard-track.scroll-right {
+        animation: villainTapeScrollRight 16s linear infinite;
+      }
+      .villain-hazard-phrase {
+        padding: 0 28px;
+        color: #ff8585;
+        font-family: "Courier New", Courier, monospace;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-shadow: 0 0 8px rgba(255, 50, 50, 0.55);
+      }
+    `;
+    document.head.appendChild(tapeStyleTag);
+  }
+
+  function ensureTapeLayer() {
+    if (tapeLayer) return tapeLayer;
+    tapeLayer = document.createElement('div');
+    tapeLayer.id = 'villain-404-tape-layer';
+    Object.assign(tapeLayer.style, {
+      position: 'fixed',
+      inset: '0',
+      zIndex: '2147483642',
+      pointerEvents: 'none',
+      overflow: 'hidden',
+      display: 'none'
+    });
+    document.body.appendChild(tapeLayer);
+    return tapeLayer;
+  }
+
+  function stopRollingError404() {
+    if (tapeLayer) {
+      tapeLayer.style.display = 'none';
+      tapeLayer.innerHTML = '';
+    }
+  }
+
+  function startRollingError404() {
+    ensureTapeStyles();
+    const layer = ensureTapeLayer();
+    layer.innerHTML = '';
+    layer.style.display = 'block';
+
+    const phrase = 'error 404. информация удалена группой оперативного реагирования главного злодея';
+    const strips = [
+      { top: '10%', angle: '-4deg', dir: 'scroll-left', duration: '15s', phrase },
+      { top: '28%', angle: '3deg', dir: 'scroll-right', duration: '17s', phrase },
+      { top: '52%', angle: '-3deg', dir: 'scroll-left', duration: '16s', phrase },
+      { top: '74%', angle: '4deg', dir: 'scroll-right', duration: '18s', phrase },
+      { top: '89%', angle: '-2deg', dir: 'scroll-left', duration: '14s', phrase }
+    ];
+
+    strips.forEach((cfg) => {
+      const tape = document.createElement('div');
+      tape.className = 'villain-hazard-tape';
+      tape.style.top = cfg.top;
+      tape.style.transform = `rotate(${cfg.angle})`;
+
+      const track = document.createElement('div');
+      track.className = `villain-hazard-track ${cfg.dir}`;
+      track.style.animationDuration = cfg.duration;
+
+      for (let i = 0; i < 12; i++) {
+        const span = document.createElement('span');
+        span.className = 'villain-hazard-phrase';
+        span.textContent = cfg.phrase;
+        track.appendChild(span);
+      }
+
+      tape.appendChild(track);
+      layer.appendChild(tape);
+    });
+  }
 
   function initCubeThumbnails() {
     charCubes.forEach((cube) => {
@@ -350,6 +475,24 @@
       const data = charactersData[charKey];
       const labelEl = cube.querySelector('.cube-name');
       const charLabel = labelEl ? labelEl.textContent.trim() : charKey;
+
+      if (data && data.questionPhoto) {
+        cube.classList.add('has-photo');
+        const qBadge = document.createElement('div');
+        qBadge.className = 'cube-photo cube-question-mark';
+        qBadge.textContent = '?';
+        Object.assign(qBadge.style, {
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontSize: '2.4rem',
+          fontWeight: '700',
+          color: '#ff6b6b',
+          background: 'rgba(28, 6, 6, 0.75)'
+        });
+        cube.prepend(qBadge);
+        return;
+      }
 
       if (!data || !data.image) {
         cube.classList.remove('has-photo');
@@ -377,17 +520,24 @@
 
   initCubeThumbnails();
 
-  function showPlaceholder() {
+  function showPlaceholder(customSymbol = '') {
     photoImg.classList.add('hidden');
+    photoPlaceholder.textContent = customSymbol;
     photoPlaceholder.classList.remove('hidden');
   }
 
-  function applyPhotoToModal(src) {
-    if (!src) {
-      showPlaceholder();
+  function applyPhotoToModal(src, questionPhoto = false) {
+    if (questionPhoto) {
+      showPlaceholder('?');
       return;
     }
 
+    if (!src) {
+      showPlaceholder('');
+      return;
+    }
+
+    photoPlaceholder.textContent = '';
     photoImg.src = src;
     photoImg.classList.remove('hidden');
     photoPlaceholder.classList.add('hidden');
@@ -410,18 +560,26 @@
     lastOpenedPanel = sourcePanel || cubesPanel;
     modalTitle.textContent = data.title;
     renderCharacterText(data.paragraphs);
-    applyPhotoToModal(data.image || '');
+    applyPhotoToModal(data.image || '', Boolean(data.questionPhoto));
 
     modal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
+
+    if (data.rollingError404) {
+      startRollingError404();
+    } else {
+      stopRollingError404();
+    }
   }
 
   function closeCharacterModal() {
+    stopRollingError404();
     modal.classList.add('hidden');
     document.body.style.overflow = '';
   }
 
   function closeAllPanels() {
+    stopRollingError404();
     infoCard.classList.add('hidden');
     cubesPanel.classList.add('hidden');
     otherPanel.classList.add('hidden');
@@ -494,7 +652,7 @@
   });
 
   photoImg.addEventListener('error', () => {
-    showPlaceholder();
+    showPlaceholder('');
   });
 
   modalBackBtn.addEventListener('click', () => {
